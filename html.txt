@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Orçamento de Locação – R.M</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b1220;
+      color: #e8eefc;
+      padding: 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .card {
+      background: #111a2e;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 16px;
+      flex: 1 1 320px;
+    }
+    h1 { margin:0 0 8px; font-size: 18px; }
+    .muted { color: #aab6d6; font-size: 13px; }
+    .pill {
+      display:inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #c8d2ee;
+    }
+    .grid {
+      display:grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 12px;
+    }
+    .box {
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .box .label { color:#aab6d6; font-size: 12px; }
+    .box .num { font-size: 18px; font-weight: 800; margin-top: 3px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+    button {
+      cursor:pointer;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+      color: #e8eefc;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    button:hover { background: rgba(255,255,255,.06); }
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      margin-top: 10px;
+      background: rgba(0,0,0,.25);
+      color: #e8eefc;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 12px;
+      resize: vertical;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      color: #aab6d6;
+      background: rgba(0,0,0,.18);
+      font-weight: 700;
+    }
+    tr:hover td { background: rgba(255,255,255,.04); }
+    .tag {
+      display:inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      color: #ffd166;
+      font-size: 12px;
+    }
+    .footer { margin-top: 10px; color:#aab6d6; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <div class="card">
+        <h1>🏠 Orçamento de Locação – Imobiliária R.M</h1>
+        <div class="muted">Gerado em 02/02/2026 07:31</div>
+
+        <div class="pill">
+          Imóvel: <b>Casa</b> • 1 quarto(s) • Garagem: Sim • Crianças: <b>Sim</b>
+        </div>
+
+        <div class="grid">
+          <div class="box">
+            <div class="label">Aluguel mensal</div>
+            <div class="num">R$ 1.200,00</div>
+          </div>
+          <div class="box">
+            <div class="label">Contrato (total)</div>
+            <div class="num">R$ 2.000,00</div>
+          </div>
+          <div class="box">
+            <div class="label">Parcelas do contrato</div>
+            <div class="num">4x</div>
+          </div>
+          <div class="box">
+            <div class="label">Parcela do contrato</div>
+            <div class="num">R$ 500,00</div>
+          </div>
+        </div>
+
+        <div class="footer">📌 Valores sujeitos à confirmação e disponibilidade do imóvel.</div>
+      </div>
+
+      <div class="card">
+        <h1>📲 Mensagem pronta para WhatsApp</h1>
+        <div class="actions">
+          <button onclick="copyMsg()">Copiar mensagem</button>
+          <button onclick="document.getElementById('parcelas').scrollIntoView({behavior:'smooth'})">Ver parcelas</button>
+        </div>
+        <textarea id="wmsg" readonly>🏠 *ORÇAMENTO DE LOCAÇÃO – IMOBILIÁRIA R.M*
+
+• *Imóvel:* Casa
+• *Detalhes:* 1 quarto(s) + garagem
+• *Possui crianças:* Sim
+
+💰 *Aluguel mensal:* R$ 1.200,00
+🧾 *Contrato:* R$ 2.000,00 em 4x de R$ 500,00
+
+📌 *Observação:* Valores sujeitos à confirmação e disponibilidade do imóvel.</textarea>
+        <div class="footer">Clique em “Copiar mensagem” e cole no WhatsApp.</div>
+      </div>
+    </div>
+
+    <div class="card" id="parcelas" style="margin-top:12px;">
+      <h1>📅 Parcelas (12 meses)</h1>
+      <div class="muted">Nos primeiros 4 mês(es), o total inclui a parcela do contrato.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>Aluguel</th>
+            <th>Contrato</th>
+            <th>Total do mês</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td>1</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 500,00</td>
+          <td><b>R$ 1.700,00</b></td>
+          <td><span class="tag">com contrato</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>2</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 500,00</td>
+          <td><b>R$ 1.700,00</b></td>
+          <td><span class="tag">com contrato</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>3</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 500,00</td>
+          <td><b>R$ 1.700,00</b></td>
+          <td><span class="tag">com contrato</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>4</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 500,00</td>
+          <td><b>R$ 1.700,00</b></td>
+          <td><span class="tag">com contrato</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>5</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>6</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>7</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>8</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>9</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>10</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>11</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+
+        <tr>
+          <td>12</td>
+          <td>R$ 1.200,00</td>
+          <td>R$ 0,00</td>
+          <td><b>R$ 1.200,00</b></td>
+          <td><span class="tag">somente aluguel</span></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function copyMsg() {
+      const el = document.getElementById('wmsg');
+      el.select();
+      el.setSelectionRange(0, 999999);
+      document.execCommand('copy');
+      alert('Mensagem copiada! Agora é só colar no WhatsApp 🙂');
+    }
+  </script>
+</body>
+</html>
